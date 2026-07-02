@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamAware — Detect Fake Jobs & Internships</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Tabler Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <i class="ti ti-shield-check"></i>
+        ScamAware
+      </div>
+      <ul class="nav-links">
+        <li><a href="#checker">Checker</a></li>
+        <li><a href="#signs">Scam Signs</a></li>
+        <li><a href="#tips">Safety Tips</a></li>
+        <li><a href="#survey">Survey Data</a></li>
+        <li><a href="#report" class="btn-nav">Report a Scam</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <i class="ti ti-menu-2"></i>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#checker" onclick="closeMobile()">Checker</a>
+      <a href="#signs" onclick="closeMobile()">Scam Signs</a>
+      <a href="#tips" onclick="closeMobile()">Safety Tips</a>
+      <a href="#survey" onclick="closeMobile()">Survey Data</a>
+      <a href="#report" onclick="closeMobile()">Report a Scam</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <i class="ti ti-alert-triangle"></i>
+      Protecting job seekers since 2024
+    </div>
+    <h1>Don't Fall for <span class="accent">Fake Jobs</span><br>& Internship Scams</h1>
+    <p>Use our scam checker, learn warning signs, and report suspicious offers to protect yourself and others.</p>
+    <div class="hero-btns">
+      <a href="#checker" class="btn-primary">
+        <i class="ti ti-scan"></i> Check an Offer
+      </a>
+      <a href="#signs" class="btn-ghost">Learn the Signs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num" id="stat1">0</span>
+        <span class="hstat-label">Scams Reported</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num" id="stat2">0</span>
+        <span class="hstat-label">Students Surveyed</span>
+      </div>
+      <div class="hstat-divider"></div>
+      <div class="hstat">
+        <span class="hstat-num" id="stat3">0</span>
+        <span class="hstat-label">Red Flags Identified</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAM CHECKER -->
+  <section class="section" id="checker">
+    <div class="container">
+      <div class="section-label"><i class="ti ti-scan"></i> Scam Checker</div>
+      <h2>Check If a Job Offer Is Legit</h2>
+      <p class="section-sub">Tick the red flags you noticed. We'll calculate a scam risk score.</p>
+
+      <div class="checker-layout">
+        <div class="checker-left">
+          <div class="url-row">
+            <input type="text" id="jobUrl" placeholder="Paste job listing URL (optional)..." />
+            <button class="btn-primary small" onclick="runCheck()">
+              <i class="ti ti-scan"></i> Analyze
+            </button>
+          </div>
+          <div class="flags-grid" id="flagsGrid"></div>
+          <button class="btn-primary full" onclick="runCheck()">Check This Offer</button>
+        </div>
+
+        <div class="checker-right">
+          <div class="result-card" id="resultCard">
+            <div class="result-placeholder" id="resultPlaceholder">
+              <i class="ti ti-shield"></i>
+              <p>Select red flags and hit<br><strong>Check This Offer</strong></p>
+            </div>
+            <div class="result-content" id="resultContent" style="display:none">
+              <div class="result-icon-wrap" id="resultIconWrap">
+                <i class="ti ti-shield-check" id="resultIcon"></i>
+              </div>
+              <div class="result-verdict" id="resultVerdict"></div>
+              <div class="result-score-wrap">
+                <div class="result-score-bar">
+                  <div class="result-score-fill" id="scoreFill"></div>
+                </div>
+                <span class="result-score-pct" id="scorePct">0%</span>
+              </div>
+              <div class="result-detail" id="resultDetail"></div>
+              <div class="result-flags" id="resultFlags"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAM SIGNS -->
+  <section class="section alt" id="signs">
+    <div class="container">
+      <div class="section-label"><i class="ti ti-alert-triangle"></i> Warning Signs</div>
+      <h2>Common Scam Red Flags</h2>
+      <p class="section-sub">Know what to look for before applying to any job or internship.</p>
+      <div class="signs-grid" id="signsGrid"></div>
+    </div>
+  </section>
+
+  <!-- SAFETY TIPS -->
+  <section class="section" id="tips">
+    <div class="container tips-layout">
+      <div class="tips-left">
+        <div class="section-label"><i class="ti ti-bulb"></i> Safety Tips</div>
+        <h2>How to Stay Safe</h2>
+        <p class="section-sub">Follow these steps every time you explore a job opportunity online.</p>
+      </div>
+      <div class="tips-right">
+        <div class="tips-list" id="tipsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURVEY DATA -->
+  <section class="section alt" id="survey">
+    <div class="container">
+      <div class="section-label"><i class="ti ti-chart-bar"></i> Survey Data</div>
+      <h2>What Students Reported</h2>
+      <p class="section-sub">Data collected from <span id="surveyCount">248</span> students via Google Forms survey.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="sv1">67%</div>
+          <div class="stat-lbl">Encountered a scam</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="sv2">23%</div>
+          <div class="stat-lbl">Lost money</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="sv3">11%</div>
+          <div class="stat-lbl">Formally reported it</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="sv4">₹4,200</div>
+          <div class="stat-lbl">Avg. money lost</div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Most common red flags reported by students</h3>
+        <div class="bar-chart" id="barChart"></div>
+        <p class="chart-note" id="sheetStatus">
+          <i class="ti ti-refresh"></i> Connect your Google Sheet to load live data — see <code>script.js</code>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section class="section" id="report">
+    <div class="container report-layout">
+      <div class="report-left">
+        <div class="section-label"><i class="ti ti-flag"></i> Report a Scam</div>
+        <h2>Help Others Stay Safe</h2>
+        <p class="section-sub">Submit details of a suspicious job listing. It gets added to our database so others are warned.</p>
+        <div class="report-note">
+          <i class="ti ti-database"></i>
+          Reports are saved to a Google Sheet. Connect your Sheet in <code>script.js</code>.
+        </div>
+      </div>
+      <div class="report-right">
+        <form class="report-form" id="reportForm" onsubmit="submitReport(event)">
+          <div class="form-row">
+            <label>Company / Organization name *</label>
+            <input type="text" id="rCompany" placeholder="e.g. XYZ Internships Pvt Ltd" required />
+          </div>
+          <div class="form-row">
+            <label>Job listing URL</label>
+            <input type="url" id="rUrl" placeholder="https://..." />
+          </div>
+          <div class="form-row">
+            <label>Platform where you found it</label>
+            <select id="rPlatform">
+              <option>LinkedIn</option>
+              <option>Internshala</option>
+              <option>Naukri</option>
+              <option>WhatsApp / Telegram</option>
+              <option>Email</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label>What made it suspicious? *</label>
+            <textarea id="rDesc" placeholder="Describe the red flags you noticed..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary full" id="submitBtn">
+            <i class="ti ti-send"></i> Submit Report
+          </button>
+          <div class="form-success" id="formSuccess">
+            <i class="ti ti-circle-check"></i> Report submitted! Thank you for protecting others.
+          </div>
+          <div class="form-error" id="formError">
+            <i class="ti ti-alert-circle"></i> Could not save to Google Sheet. Check your Sheet URL in <code>script.js</code>.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-logo">
+        <i class="ti ti-shield-check"></i> ScamAware
+      </div>
+      <p>Built for community awareness. Helping students spot fake jobs & internships.</p>
+      <p class="footer-small">Not affiliated with any company. Report abuse to your local cybercrime cell.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
